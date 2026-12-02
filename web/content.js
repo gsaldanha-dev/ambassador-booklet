@@ -15,6 +15,13 @@ export const CALENDAR = [
   ['19 Jun 2027', 'Last day of the school year (to be confirmed)'],
 ];
 
+// Dates that repeat (Gustavo, 02/12).
+export const RECURRING = [
+  ['Last Friday of every month', 'MADD: Make a Difference Day. Come in appropriate casual clothes.'],
+  ['Every June', 'Inter-House Festival: the houses compete to celebrate the end of the year.'],
+];
+export const HOUSES = ['London', 'Cambridge', 'Oxford'];
+
 // Who to go to. Roles only where we are sure of them.
 export const HELP = [
   { who: 'Your tutor', when: 'First stop for anything: timetable, rooms, a problem with a class, how you feel.' },
@@ -72,6 +79,8 @@ export const EVENTS = [
   { k: 'International Day', d: 'A day to celebrate the many nationalities in our community.', when: 'Date to be confirmed' },
   { k: 'Made in Brazil', d: 'Student writing chosen for the Made in Brazil book, celebrated at a ceremony with an award for each year group. Winners only find out on the day.', when: 'Once a year' },
   { k: 'MUN', d: 'Model United Nations runs throughout the year: you prepare, then debate as a delegate at conferences, including MUNicks, the conference we host.', when: 'Throughout the year' },
+  { k: 'MADD', d: 'Make a Difference Day, on the last Friday of every month. You come to school in appropriate casual clothes.', when: 'Last Friday of every month' },
+  { k: 'Inter-House Festival', d: 'Every June the three houses compete to celebrate the end of the year. One house wins.', when: 'Every June' },
 ];
 
 // Grade pages. Only finished cards are listed; unfinished ones stay out until the grade team writes them.
@@ -149,6 +158,9 @@ export const GLOSSARY = [
   ['Tuck shop', 'The school snack shop, open at break and at lunch.', 'A lanchonete da escola, aberta no break e no almoço.'],
   ['Class representative', 'A student elected to speak for your grade at the Student Council.', 'Aluno eleito para representar a sua série no Student Council.'],
   ['Alphaville', 'The other St. Nicholas campus. This guide is about the Pinheiros campus.', 'O outro campus da St. Nicholas. Este guia é sobre o campus de Pinheiros.'],
+  ['House', 'One of the three sport houses: London, Cambridge and Oxford. Every student is placed in one, and on PE days you wear its T-shirt.', 'Uma das três sport houses: London, Cambridge e Oxford. Todo aluno é colocado em uma, e nos dias de PE você vem com a camiseta dela.'],
+  ['MADD', 'Make a Difference Day: the last Friday of every month. You come in appropriate casual clothes.', 'Make a Difference Day: a última sexta-feira de cada mês. Você vem com roupa casual adequada.'],
+  ['Inter-House Festival', 'The end-of-year celebration in June, when the houses compete and one of them wins.', 'A celebração do fim do ano, em junho, em que as houses competem e uma delas vence.'],
 ];
 
 export const CHECKLIST = [

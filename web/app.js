@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1795775305';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1795775305';
-import { answer, SUGGESTIONS } from './guide.js?v=1795775305';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1795775305';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796217642';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796217642';
+import { answer, SUGGESTIONS } from './guide.js?v=1796217642';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796217642';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -236,7 +236,12 @@ function help() {
 function calendar() {
   visited(0);
   return pageHead('Key dates', 'The school year 2026–27, from January.') + `
-  <section class="band"><ul class="dates">${CALENDAR.map(([d, t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ul></section>`;
+  <section class="band"><ul class="dates">${CALENDAR.map(([d, t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ul></section>
+  <section class="band"><h2>${T('Every month and every year')}</h2>
+  <ul class="dates">${RECURRING.map(([d, t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ul></section>
+  <section class="band"><h2>${T('Your house')}</h2>
+  <p class="lead-d" style="margin:0 0 28px;max-width:720px">${T('Every student belongs to one of three sport houses. You are placed in one based on your profile. On PE days you wear your house T-shirt.')}</p>
+  <div class="houses">${HOUSES.map((h) => `<div class="house"><b>${raw(h)}</b></div>`).join('')}</div></section>`;
 }
 
 function events() {
@@ -329,14 +334,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1795775305');
+await loadLang(LANG, '1796217642');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1795775305').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796217642').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const ans = e.target.closest('[data-ans]'); if (ans) { S.quiz.push(ans.dataset.ans); return route(); }
   const sg = e.target.closest('[data-sugg]'); if (sg) return reply(sg.dataset.sugg);

@@ -1,7 +1,7 @@
 // "Ask the guide": a chatbot that only answers from this site's own content.
 // No AI service: it matches the question against the answers below and the glossary,
 // so it can never invent a fact. When it is not sure, it sends the question to an Ambassador.
-import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1795775305';
+import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796217642';
 
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
 // Portuguese and informal words mapped to the words the answers use.
@@ -43,6 +43,9 @@ const FAQ = [
   T('orientation morning new learners', 'The New Learners Orientation Morning is on Friday 22 January 2027, before your first day.', '#/calendar', 'Key dates'),
   T('holiday half term when calendar', 'The next half-term holiday is 22–26 March 2027.', '#/calendar', 'Key dates'),
   T('last day year end june', 'The school year ends in June 2027 (19 June, still to be confirmed).', '#/calendar', 'Key dates'),
+  T('house houses london cambridge oxford team sport', 'There are three sport houses: London, Cambridge and Oxford. Every student is placed in one based on their profile, and on PE days you wear your house T-shirt. Every June the Inter-House Festival closes the year, and one house wins.', '#/calendar', 'Key dates'),
+  T('madd casual clothes friday difference uniform', 'MADD, Make a Difference Day, is on the last Friday of every month. You come to school in appropriate casual clothes.', '#/calendar', 'Key dates'),
+  T('pe shirt t-shirt clothes', 'On PE days you wear your house T-shirt.', '#/calendar', 'Key dates'),
   T('calendar dates important', CALENDAR.map(([d, t]) => `${d}: ${t}`).join('. ') + '.', '#/calendar', 'Key dates'),
   T('class size students how many people', 'Your year has 50 to 60 students, but most classes have 10 to 15 and change by subject.', '#/', 'Home'),
   T('help who ask problem worried sad tutor', 'Start with your tutor: they are the first person to ask about anything. For well-being and bigger worries there is the Pastoral Coordinator, Ms. Luciana Brandespim. And the Ambassadors from your grade are always happy to help.', '#/help', 'Who to ask'),
