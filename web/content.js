@@ -46,7 +46,6 @@ export const DP = [
   { h: 'Graded 1 to 7', p: 'Each subject is graded from 1 to 7, so 42 points come from your subjects.' },
   { h: 'The core', p: 'Theory of Knowledge, the Extended Essay and CAS run alongside your subjects and can add up to 3 more points: 45 is the maximum.' },
   { h: 'Two diplomas', p: 'You graduate with the IB Diploma and the Brazilian high school certificate.' },
-  { h: 'Our results', p: 'The average IB Diploma score here is 32 (the world average is about 30), and 93% of our students pass.' },
 ];
 
 export const FACTS = [
@@ -91,17 +90,45 @@ export const EVENTS = [
 // The school's values (school landing page, 07/12).
 export const VALUES = ['Integrity', 'Respect', 'Commitment', 'Belonging', 'International Mindedness'];
 
-// Practical things (school landing page for families, 07/12).
+// Practical things, in blocks (school landing page for families, 07/12).
 export const PRACTICAL = [
-  { h: 'Arriving', p: 'Gates open from 07:45 to 08:30, and classes start at 08:00.' },
-  { h: 'Lunch', p: 'Lunch is included every day. You can also bring a snack from home.' },
-  { h: 'Uniform', p: 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.' },
-  { h: 'School bus', p: 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.' },
-  { h: 'After school', p: 'There are extra activities after school, some free and some paid.' },
-  { h: 'Languages', p: 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.' },
-  { h: 'Coming from a Brazilian-calendar school', p: 'Our year runs from August to June, so there is always a 6-month curricular adaptation. You are not expected to know everything on day one.' },
-  { h: 'University', p: 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps with applications. 70% of our students choose universities abroad.' },
+  { block: 'Getting here', items: [
+    { h: 'Arriving', p: 'Gates open from 07:45 to 08:30, and classes start at 08:00.' },
+    { h: 'School bus', p: 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.' },
+  ] },
+  { block: 'During the day', items: [
+    { h: 'Lunch', p: 'Lunch is included every day. You can also bring a snack from home.' },
+    { h: 'Uniform', p: 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.' },
+    { h: 'PE days', p: 'On PE days you wear your house T-shirt.' },
+    { h: 'MADD', p: 'On the last Friday of every month you come in appropriate casual clothes.' },
+  ] },
+  { block: 'Learning', items: [
+    { h: 'Languages', p: 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.' },
+    { h: 'Coming from a Brazilian-calendar school', p: 'Our year runs from August to June, so there is always a 6-month curricular adaptation. You are not expected to know everything on day one.' },
+  ] },
+  { block: 'After 15:40', items: [
+    { h: 'After school', p: 'There are extra activities after school, some free and some paid.' },
+  ] },
 ];
+
+// After Grade 12 (school landing page, 07/12). Universities that have accepted St. Nicholas graduates.
+export const FUTURE_STATS = [
+  { n: '70%', t: 'of our students choose universities abroad' },
+  { n: '32', t: 'average IB Diploma score here (the world average is about 30)' },
+  { n: '93%', t: 'IB Diploma pass rate' },
+  { n: '2', t: 'diplomas when you graduate: the IB Diploma and the Brazilian high school certificate' },
+];
+export const UNI_REGIONS = ['UK', 'USA', 'Canada', 'Europe', 'Asia and Australia', 'Brazil'];
+export const UNIS = [
+  ['University College London', 'London', 'UK'], ['King’s College London', 'London', 'UK'], ['University of Edinburgh', 'Edinburgh', 'UK'],
+  ['University of Warwick', 'Coventry', 'UK'], ['University of Manchester', 'Manchester', 'UK'],
+  ['USC', 'Los Angeles', 'USA'], ['University of California', 'California', 'USA'], ['Boston University', 'Boston', 'USA'], ['University of Michigan', 'Ann Arbor', 'USA'],
+  ['University of Toronto', 'Toronto', 'Canada'], ['McGill University', 'Montréal', 'Canada'], ['University of British Columbia', 'Vancouver', 'Canada'],
+  ['Bocconi University', 'Milan, Italy', 'Europe'], ['IE University', 'Spain', 'Europe'], ['University of Amsterdam', 'Amsterdam, Netherlands', 'Europe'],
+  ['Waseda University', 'Tokyo, Japan', 'Asia and Australia'], ['University of Sydney', 'Sydney, Australia', 'Asia and Australia'],
+  ['Universidade de São Paulo', 'São Paulo', 'Brazil'], ['Insper', 'São Paulo', 'Brazil'], ['FGV', 'Brazil', 'Brazil'],
+];
+export const COUNSELLING = 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps you all the way through applications.';
 
 // Grade pages. Only finished cards are listed; unfinished ones stay out until the grade team writes them.
 export const GRADES = {

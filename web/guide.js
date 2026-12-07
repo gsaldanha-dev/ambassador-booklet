@@ -1,7 +1,7 @@
 // "Ask the guide": a chatbot that only answers from this site's own content.
 // No AI service: it matches the question against the answers below and the glossary,
 // so it can never invent a fact. When it is not sure, it sends the question to an Ambassador.
-import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796641221';
+import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796641457';
 
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
 // Portuguese and informal words mapped to the words the answers use.
@@ -43,12 +43,12 @@ const FAQ = [
   T('orientation morning new learners', 'The New Learners Orientation Morning is on Friday 22 January 2027, before your first day.', '#/calendar', 'Key dates'),
   T('holiday half term when calendar', 'The next half-term holiday is 22–26 March 2027.', '#/calendar', 'Key dates'),
   T('last day year end june', 'The last day of the school year is Thursday 17 June 2027.', '#/calendar', 'Key dates'),
-  T('uniform uniforme roupa shop', 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.', '#/day', 'A day here'),
-  T('bus van transporte transport onibus', 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.', '#/day', 'A day here'),
-  T('lunch almoco almoço food comida snack lanche', 'Lunch is included every day, and you can bring a snack from home. Lunch is from 13:00 to 14:00.', '#/day', 'A day here'),
-  T('arrive gate gates portao chegar time start', 'Gates open from 07:45 to 08:30, and classes start at 08:00.', '#/day', 'A day here'),
-  T('language languages spanish espanhol portuguese portugues english ingles', 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.', '#/day', 'A day here'),
-  T('university universidade faculdade career counselling', 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps with applications. 70% of our students choose universities abroad.', '#/day', 'A day here'),
+  T('uniform uniforme roupa shop', 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.', '#/practical', 'The practical stuff'),
+  T('bus van transporte transport onibus', 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.', '#/practical', 'The practical stuff'),
+  T('lunch almoco almoço food comida snack lanche', 'Lunch is included every day, and you can bring a snack from home. Lunch is from 13:00 to 14:00.', '#/practical', 'The practical stuff'),
+  T('arrive gate gates portao chegar time start', 'Gates open from 07:45 to 08:30, and classes start at 08:00.', '#/practical', 'The practical stuff'),
+  T('language languages spanish espanhol portuguese portugues english ingles', 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.', '#/practical', 'The practical stuff'),
+  T('university universidade faculdade career counselling', 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps with applications. 70% of our students choose universities abroad.', '#/future', 'After Grade 12'),
   T('house houses london cambridge oxford team sport', 'There are three sport houses: London, Cambridge and Oxford. Every student is placed in one based on their profile, and on PE days you wear your house T-shirt. Every June the Inter-House Festival closes the year, and one house wins.', '#/events', 'The year'),
   T('madd casual clothes friday difference uniform', 'MADD, Make a Difference Day, is on the last Friday of every month. You come to school in appropriate casual clothes.', '#/calendar', 'Key dates'),
   T('pe shirt t-shirt clothes', 'On PE days you wear your house T-shirt.', '#/events', 'The year'),
