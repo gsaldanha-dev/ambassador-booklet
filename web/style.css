@@ -421,3 +421,6 @@ body.scrolled .lang-btn, body:not([data-page="home"]) .lang-btn { background: rg
 .h-oxford { background: #1F4FD8; }
 .house b { font: 800 clamp(22px, 3vw, 30px)/1 var(--disp); letter-spacing: -.02em; }
 @media (max-width: 560px) { .houses { grid-template-columns: 1fr; } }
+.values-k { margin-top: 48px; font: 600 14px var(--text); color: var(--grey); text-align: center; }
+.values { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px auto 0; padding: 0; max-width: 900px; }
+.values li { border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px; font: 600 16px var(--text); }

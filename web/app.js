@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796217756';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796217756';
-import { answer, SUGGESTIONS } from './guide.js?v=1796217756';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796217756';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796641221';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796641221';
+import { answer, SUGGESTIONS } from './guide.js?v=1796641221';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796641221';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,6 +51,7 @@ function home() {
   <section class="stats light">
     <h2 class="big">${T('A small school with<br>a big world inside.')}</h2>
     <div class="stat-row">${FACTS.map((f) => `<div class="stat reveal"><b class="grad-txt">${esc(f.n)}</b><span>${esc(f.t)}</span></div>`).join('')}</div>
+    <p class="values-k">${T('Our values')}</p><ul class="values">${VALUES.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
   </section>
 
   <section class="life">
@@ -185,7 +186,9 @@ function grade(n) {
 function day() {
   return pageHead('A day here.', 'From 08:00 to 15:40. The same for every grade in Secondary.') + `
   <section class="band"><ol class="tl">${DAY.map((d) => `<li class="${/Period/.test(d.h) ? '' : 'pause'}"><time>${esc(d.s)}<small>${esc(d.e)}</small></time><div><b>${esc(d.h)}</b><p>${esc(d.p)}</p></div></li>`).join('')}</ol>
-  <p class="todo-line">${T('Seven periods of 50 minutes, a 30-minute break and an hour for lunch.')}</p></section>`;
+  <p class="todo-line">${T('Seven periods of 50 minutes, a 30-minute break and an hour for lunch.')}</p></section>
+  <section class="band"><h2>${T('Practical things')}</h2>
+  <div class="events">${PRACTICAL.map((x) => `<article><h2>${esc(x.h)}</h2><p>${esc(x.p)}</p></article>`).join('')}</div></section>`;
 }
 
 function ib() {
@@ -334,14 +337,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1796217756');
+await loadLang(LANG, '1796641221');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796217756').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796641221').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const ans = e.target.closest('[data-ans]'); if (ans) { S.quiz.push(ans.dataset.ans); return route(); }
   const sg = e.target.closest('[data-sugg]'); if (sg) return reply(sg.dataset.sugg);

@@ -1,7 +1,7 @@
 // "Ask the guide": a chatbot that only answers from this site's own content.
 // No AI service: it matches the question against the answers below and the glossary,
 // so it can never invent a fact. When it is not sure, it sends the question to an Ambassador.
-import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796217756';
+import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796641221';
 
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
 // Portuguese and informal words mapped to the words the answers use.
@@ -42,7 +42,13 @@ const FAQ = [
   T('when first day start january back', 'The first day of lessons is Tuesday 26 January 2027. Before that, on Friday 22 January, there is the New Learners Orientation Morning.', '#/calendar', 'Key dates'),
   T('orientation morning new learners', 'The New Learners Orientation Morning is on Friday 22 January 2027, before your first day.', '#/calendar', 'Key dates'),
   T('holiday half term when calendar', 'The next half-term holiday is 22–26 March 2027.', '#/calendar', 'Key dates'),
-  T('last day year end june', 'The school year ends in June 2027 (19 June, still to be confirmed).', '#/calendar', 'Key dates'),
+  T('last day year end june', 'The last day of the school year is Thursday 17 June 2027.', '#/calendar', 'Key dates'),
+  T('uniform uniforme roupa shop', 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.', '#/day', 'A day here'),
+  T('bus van transporte transport onibus', 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.', '#/day', 'A day here'),
+  T('lunch almoco almoço food comida snack lanche', 'Lunch is included every day, and you can bring a snack from home. Lunch is from 13:00 to 14:00.', '#/day', 'A day here'),
+  T('arrive gate gates portao chegar time start', 'Gates open from 07:45 to 08:30, and classes start at 08:00.', '#/day', 'A day here'),
+  T('language languages spanish espanhol portuguese portugues english ingles', 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.', '#/day', 'A day here'),
+  T('university universidade faculdade career counselling', 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps with applications. 70% of our students choose universities abroad.', '#/day', 'A day here'),
   T('house houses london cambridge oxford team sport', 'There are three sport houses: London, Cambridge and Oxford. Every student is placed in one based on their profile, and on PE days you wear your house T-shirt. Every June the Inter-House Festival closes the year, and one house wins.', '#/events', 'The year'),
   T('madd casual clothes friday difference uniform', 'MADD, Make a Difference Day, is on the last Friday of every month. You come to school in appropriate casual clothes.', '#/calendar', 'Key dates'),
   T('pe shirt t-shirt clothes', 'On PE days you wear your house T-shirt.', '#/events', 'The year'),
@@ -61,7 +67,7 @@ const FAQ = [
   T('extended essay ee research', 'The Extended Essay is a 4,000-word research paper on a topic you choose, in the DP.', '#/grade/11', 'Grade 11'),
   T('club sport activities after school', 'Clubs and sports (ECAs) happen after school on some days. Take the club quiz, and ask your tutor which ones run on which days.', '#/quiz', 'Which club?'),
   T('snack food bring', 'From Grade 2 on, you can bring your own snack. For lunch, ask an Ambassador on your first day: we will show you how it works.', '#/ask', 'Ask an Ambassador'),
-  T('nationalities international countries', 'Students and teachers at St. Nicholas come from 17 nationalities.', '#/', 'Home'),
+  T('nationalities international countries', 'Our community has more than 23 nationalities.', '#/', 'Home'),
   T('school founded old history ib', 'St. Nicholas was founded in 1980 and has taught the IB for more than 24 years, from Early Years to Grade 12.', '#/', 'Home'),
   T('life skills trip viagem', 'Every grade has its own Life Skills Trip during the year: learning together outside the school.', '#/events', 'The year'),
   T('student council representatives idea', 'The Student Council represents students and organises events for them. Your class representatives take your ideas to them.', '#/events', 'The year'),

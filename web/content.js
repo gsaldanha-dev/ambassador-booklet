@@ -12,7 +12,8 @@ export const CALENDAR = [
   ['Fri 22 Jan 2027', 'New Learners Orientation Morning'],
   ['Tue 26 Jan 2027', 'Back to school: first day of lessons'],
   ['22–26 Mar 2027', 'Half-term holiday'],
-  ['19 Jun 2027', 'Last day of the school year (to be confirmed)'],
+  ['Sat 12 Jun 2027', 'Festa Junina'],
+  ['Thu 17 Jun 2027', 'Last day of the school year'],
 ];
 
 // Dates that repeat (Gustavo, 02/12).
@@ -28,6 +29,7 @@ export const HELP = [
   { who: 'The Pastoral Coordinator', when: 'For well-being and bigger worries. In 2026–27 this is Ms. Luciana Brandespim.' },
   { who: 'The Ambassadors', when: 'Students from your grade who were new once too. We meet on Wednesdays at break.' },
   { who: 'Your class representatives', when: 'When you have an idea for your grade or the school.' },
+  { who: 'Admissions', when: 'For questions about joining Secondary, Ms. Claudia: admission@stnicholas.com.br' },
 ];
 
 // The IB programmes, explained simply (general IB rules, the same in every IB school).
@@ -43,13 +45,15 @@ export const DP = [
   { h: 'Six subjects', p: 'One from each of six groups, usually three at Higher Level and three at Standard Level.' },
   { h: 'Graded 1 to 7', p: 'Each subject is graded from 1 to 7, so 42 points come from your subjects.' },
   { h: 'The core', p: 'Theory of Knowledge, the Extended Essay and CAS run alongside your subjects and can add up to 3 more points: 45 is the maximum.' },
+  { h: 'Two diplomas', p: 'You graduate with the IB Diploma and the Brazilian high school certificate.' },
+  { h: 'Our results', p: 'The average IB Diploma score here is 32 (the world average is about 30), and 93% of our students pass.' },
 ];
 
 export const FACTS = [
   { n: '1980', t: 'the year St. Nicholas was founded' },
-  { n: '17', t: 'nationalities among students and teachers' },
+  { n: '23+', t: 'nationalities in our community' },
   { n: '10–15', t: 'students in most classes (your year has 50–60, split by subject)' },
-  { n: '24+', t: 'years teaching the IB' },
+  { n: '2000', t: 'the year we became an IB school' },
 ];
 
 // The Secondary day (confirmed by the Ambassadors, 25/11). Seven 50-minute periods.
@@ -74,13 +78,29 @@ export const MYTHS = [
 ];
 
 export const EVENTS = [
-  { k: 'Open Day', d: 'Families visit the school. The Ambassadors give the tours, so you may be one of the guides next time.', when: 'Twice a year' },
+  { k: 'Open Day', d: 'Families visit the school. The Ambassadors give the tours, so you may be one of the guides next time.', when: 'April and October' },
   { k: 'Life Skills Trip', d: 'Every grade has its own Life Skills Trip during the year: learning together outside the school.', when: 'Every grade' },
-  { k: 'International Day', d: 'A day to celebrate the many nationalities in our community.', when: 'Date to be confirmed' },
+  { k: 'International Day', d: 'A day to celebrate the 23+ nationalities in our community.', when: 'Every October' },
+  { k: 'Festa Junina', d: 'The June festival, a Brazilian tradition, celebrated at school.', when: 'June' },
   { k: 'Made in Brazil', d: 'Student writing chosen for the Made in Brazil book, celebrated at a ceremony with an award for each year group. Winners only find out on the day.', when: 'Once a year' },
   { k: 'MUN', d: 'Model United Nations runs throughout the year: you prepare, then debate as a delegate at conferences, including MUNicks, the conference we host.', when: 'Throughout the year' },
   { k: 'MADD', d: 'Make a Difference Day, on the last Friday of every month. You come to school in appropriate casual clothes.', when: 'Last Friday of every month' },
   { k: 'Inter-House Festival', d: 'Every June the three houses compete to celebrate the end of the year. One house wins.', when: 'Every June' },
+];
+
+// The school's values (school landing page, 07/12).
+export const VALUES = ['Integrity', 'Respect', 'Commitment', 'Belonging', 'International Mindedness'];
+
+// Practical things (school landing page for families, 07/12).
+export const PRACTICAL = [
+  { h: 'Arriving', p: 'Gates open from 07:45 to 08:30, and classes start at 08:00.' },
+  { h: 'Lunch', p: 'Lunch is included every day. You can also bring a snack from home.' },
+  { h: 'Uniform', p: 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.' },
+  { h: 'School bus', p: 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.' },
+  { h: 'After school', p: 'There are extra activities after school, some free and some paid.' },
+  { h: 'Languages', p: 'Lessons are in English. Portuguese is part of the curriculum, Spanish starts in Grade 6, and there is English and Portuguese support if you need it.' },
+  { h: 'Coming from a Brazilian-calendar school', p: 'Our year runs from August to June, so there is always a 6-month curricular adaptation. You are not expected to know everything on day one.' },
+  { h: 'University', p: 'From Grade 6 the University and Career Counselling team runs activities such as university fairs, and helps with applications. 70% of our students choose universities abroad.' },
 ];
 
 // Grade pages. Only finished cards are listed; unfinished ones stay out until the grade team writes them.
