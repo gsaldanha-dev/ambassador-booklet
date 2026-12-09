@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796812789';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796812789';
-import { answer, SUGGESTIONS } from './guide.js?v=1796812789';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796812789';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796812928';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796812928';
+import { answer, SUGGESTIONS } from './guide.js?v=1796812928';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796812928';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -368,14 +368,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1796812789');
+await loadLang(LANG, '1796812928');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796812789').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796812928').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }

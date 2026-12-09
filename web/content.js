@@ -29,7 +29,6 @@ export const HELP = [
   { who: 'The Pastoral Coordinator', when: 'For well-being and bigger worries. In 2026–27 this is Ms. Luciana Brandespim.' },
   { who: 'The Ambassadors', when: 'Students from your grade who were new once too. We meet on Wednesdays at break.' },
   { who: 'Your class representatives', when: 'When you have an idea for your grade or the school.' },
-  { who: 'Admissions', when: 'For questions about joining Secondary, Ms. Claudia: admission@stnicholas.com.br' },
 ];
 
 // The IB programmes, explained simply (general IB rules, the same in every IB school).
@@ -206,7 +205,6 @@ export const GLOSSARY = [
   ['Tuck shop', 'The school snack shop, open at break and at lunch.', 'A lanchonete da escola, aberta no break e no almoço.'],
   ['Class representative', 'A student elected to speak for your grade at the Student Council.', 'Aluno eleito para representar a sua série no Student Council.'],
   ['Alphaville', 'The other St. Nicholas campus. This guide is about the Pinheiros campus.', 'O outro campus da St. Nicholas. Este guia é sobre o campus de Pinheiros.'],
-  ['Lead Learner', 'What St. Nicholas calls its teachers. On Orientation Day you meet the Lead Learners of your grade.', 'Como a St. Nicholas chama os professores. No Orientation Day você conhece os Lead Learners da sua série.'],
   ['House', 'One of the three sport houses: London, Cambridge and Oxford. Every student is placed in one, and on PE days you wear its T-shirt.', 'Uma das três sport houses: London, Cambridge e Oxford. Todo aluno é colocado em uma, e nos dias de PE você vem com a camiseta dela.'],
   ['MADD', 'Make a Difference Day: the last Friday of every month. You come in appropriate casual clothes.', 'Make a Difference Day: a última sexta-feira de cada mês. Você vem com roupa casual adequada.'],
   ['Inter-House Festival', 'The end-of-year celebration in June, when the houses compete and one of them wins.', 'A celebração do fim do ano, em junho, em que as houses competem e uma delas vence.'],
@@ -345,7 +343,6 @@ export const VIDEOS = [
   { id: 'ejrPQtgDlc8', t: 'A tour of the school', p: 'The Pinheiros campus, room by room.', tag: 'school' },
   { id: '-I2gn8-R3n0', t: 'Why is St. Nicholas special?', p: 'Our students answer.', tag: 'school' },
   { id: 'EzSK1tFeGwg', t: 'The St. Nicholas story', p: 'How a playgroup in a garage became the school.', tag: 'school' },
-  { id: 'ESSCTf_LZXI', t: 'Welcome to St. Nicholas', p: 'An IB World School in São Paulo.', tag: 'school' },
   { id: 'hWaQ53eOY-E', t: 'MUNicks at St. Nicholas', p: 'The Model United Nations conference we host.', tag: 'life' },
   { id: 'xobBiZsOQB8', t: 'MYP Personal Project', p: 'The 2024 exhibition, where Grade 10 shows its projects.', tag: 'ib' },
   { id: 'JQBW8yE-v2Q', t: 'Podcast: the MYP', p: 'Diving into the Middle Years Programme.', tag: 'ib' },
