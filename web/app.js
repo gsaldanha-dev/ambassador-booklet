@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796641457';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796641457';
-import { answer, SUGGESTIONS } from './guide.js?v=1796641457';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796641457';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796812789';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796812789';
+import { answer, SUGGESTIONS } from './guide.js?v=1796812789';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796812789';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -91,6 +91,7 @@ function home() {
       <a class="tile t-week reveal" href="#/checklist"><span class="ico">${ICON.check}</span><h3>${T('Week one')}</h3><p>${T('Eight small goals to tick off.')}</p></a>
       <a class="tile t-quiz reveal" href="#/quiz"><span class="ico">${ICON.spark}</span><h3>${T('Which club is for you?')}</h3><p>${T('Five questions.')}</p></a>
       <a class="tile t-prac reveal" href="#/practical"><span class="ico">${ICON.check}</span><h3>${T('The practical stuff')}</h3><p>${T('Uniform, lunch, the bus and more.')}</p></a>
+      <a class="tile t-watch reveal" href="#/watch"><span class="ico">▶</span><h3>${T('Watch')}</h3><p>${T('A tour of the school, MUNicks and the IB podcasts.')}</p></a>
       <a class="tile t-future reveal" href="#/future"><span class="t-k">${T('After Grade 12')}</span><h3>${T('Where it can take you')}</h3><p>${T('70% of our students choose universities abroad.')}</p><span class="t-big">70%</span></a>
     </div>
   </section>
@@ -173,6 +174,7 @@ function grade(n) {
     <h2>${T('What matters this year.')}</h2>
     <div class="ibyear">${[...G.cards, ...(YEAR[n]?.ib || [])].map((x, i) => `<article><span>${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></article>`).join('')}</div>
     <p class="small">${T('This part is the IB’s own framework, the same in every IB school.')} <a href="#/ib">${T('The IB, simply')} ›</a></p>
+    <div class="vids" style="margin-top:28px">${VIDEOS.filter((v) => (Number(n) === 10 && v.id === 'xobBiZsOQB8') || (Number(n) <= 10 && v.id === 'JQBW8yE-v2Q') || (Number(n) >= 11 && v.id === 'sw9d4fUsG-Y')).map(vcard).join('')}</div>
   </section>
   ${(() => { const here = AMBASSADORS.filter(([, g]) => String(g) === String(n)); const list = here.length ? here : AMBASSADORS.slice().sort((x, y) => Math.abs(x[1] - n) - Math.abs(y[1] - n)).slice(0, 3); return `<section class="band">
     <h2>${here.length ? T('Ambassadors in Grade {n}.', { n }) : T('Ambassadors near you.')}</h2>
@@ -198,6 +200,16 @@ function practical() {
   <div class="events">${b.items.map((x) => `<article><h2>${esc(x.h)}</h2><p>${esc(x.p)}</p></article>`).join('')}</div></section>`).join('');
 }
 
+function vcard(v) { return `<button class="vid" data-vid="${v.id}" aria-label="${esc(v.t)}"><span class="v-th"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i></span><b>${esc(v.t)}</b><small>${esc(v.p)}</small></button>`; }
+function vrow(tags) { const l = VIDEOS.filter((v) => tags.includes(v.tag)); return l.length ? `<div class="vids">${l.map(vcard).join('')}</div>` : ''; }
+
+function watch() {
+  return pageHead('Watch', 'The school on video, before your first day.') + `
+  <section class="band"><h2>${T('The school')}</h2>${vrow(['school'])}</section>
+  <section class="band tint"><h2>${T('The IB, explained')}</h2>${vrow(['ib'])}</section>
+  <section class="band"><h2>${T('Life here and after')}</h2>${vrow(['life', 'future'])}</section>`;
+}
+
 function future() {
   const r = S.uniRegion || 'All';
   const list = UNIS.filter(([, , g]) => r === 'All' || g === r);
@@ -207,7 +219,7 @@ function future() {
   <p class="lead-d" style="margin:0 0 22px;max-width:720px">${T('A few of them. Tap a region to explore.')}</p>
   <div class="chips">${['All', ...UNI_REGIONS].map((g) => `<button class="chip${g === r ? ' on' : ''}" data-region="${g}">${esc(g)} <small>${g === 'All' ? UNIS.length : UNIS.filter(([, , x]) => x === g).length}</small></button>`).join('')}</div>
   <div class="unis">${list.map(([n, c, g]) => `<article class="uni u-${g.split(' ')[0].toLowerCase()}"><span class="u-reg">${esc(g)}</span><b>${raw(n)}</b><small>${raw(c)}</small></article>`).join('')}</div></section>
-  <section class="band"><h2>${T('Getting there starts early')}</h2><p class="lead-d" style="margin:0;max-width:720px">${T(COUNSELLING)}</p></section>`;
+  <section class="band"><h2>${T('Getting there starts early')}</h2><p class="lead-d" style="margin:0 0 28px;max-width:720px">${T(COUNSELLING)}</p>${vrow(['future'])}</section>`;
 }
 
 function ib() {
@@ -338,7 +350,7 @@ function openChat(open) { $chat.hidden = !open; document.body.classList.toggle('
 function route() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   document.getElementById('drawer').hidden = true;
-  const views = { '': home, grades, day, practical, future, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
+  const views = { '': home, grades, day, practical, future, watch, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
   $app.innerHTML = a === 'grade' ? grade(b) : (views[a] || home)();
   document.body.dataset.page = a || 'home';
   document.querySelectorAll('[data-t]').forEach((x) => x.classList.toggle('on', x.dataset.t === (a === 'grade' ? 'grades' : a || 'home')));
@@ -356,15 +368,16 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1796641457');
+await loadLang(LANG, '1796812789');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796641457').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796812789').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
+  const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }
   const ans = e.target.closest('[data-ans]'); if (ans) { S.quiz.push(ans.dataset.ans); return route(); }
   const sg = e.target.closest('[data-sugg]'); if (sg) return reply(sg.dataset.sugg);

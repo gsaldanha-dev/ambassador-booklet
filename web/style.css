@@ -448,3 +448,14 @@ body.scrolled .lang-btn, body:not([data-page="home"]) .lang-btn { background: rg
 .u-brazil { background: linear-gradient(160deg, #1E9E4A, #0E6B30); }
 @keyframes uniIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .uni { animation: none; } }
+
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.vid { text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; display: flex; flex-direction: column; gap: 6px; }
+.v-th { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #111; }
+.v-th img, .v-th iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.v-th i { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); color: #1D1D1F; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 22px; padding-left: 4px; transition: transform .25s; }
+.vid:hover .v-th i { transform: scale(1.08); }
+.vid b { font-size: 18px; font-weight: 700; margin-top: 6px; }
+.vid small { color: var(--grey); font-size: 15px; }
+.t-watch { background: #1D1D1F; color: #fff; } .t-watch p { color: #A1A1A6; } .t-watch .ico { color: #FF453A; font-size: 26px; }
+@media (min-width: 760px) { .t-watch { grid-column: span 3; } .t-future { grid-column: span 6; } }
