@@ -83,7 +83,7 @@ export const EVENTS = [
   { k: 'Made in Brazil', d: 'Student writing chosen for the Made in Brazil book, celebrated at a ceremony with an award for each year group. Winners only find out on the day.', when: 'Once a year' },
   { k: 'MUN', d: 'Model United Nations runs throughout the year: you prepare, then debate as a delegate at conferences, including MUNicks, the conference we host.', when: 'Throughout the year' },
   { k: 'MADD', d: 'Make a Difference Day, on the last Friday of every month. You come to school in appropriate casual clothes.', when: 'Last Friday of every month' },
-  { k: 'Inter-House Festival', d: 'Every June the three houses compete to celebrate the end of the year. One house wins.', when: 'Every June' },
+  { k: 'Inter-House Festival', d: 'Every June the three houses compete at Nosso Recanto to celebrate the end of the year. One house wins.', when: 'Every June' },
 ];
 
 // The school's values (school landing page, 07/12).
@@ -207,7 +207,8 @@ export const GLOSSARY = [
   ['Alphaville', 'The other St. Nicholas campus. This guide is about the Pinheiros campus.', 'O outro campus da St. Nicholas. Este guia é sobre o campus de Pinheiros.'],
   ['House', 'One of the three sport houses: London, Cambridge and Oxford. Every student is placed in one, and on PE days you wear its T-shirt.', 'Uma das três sport houses: London, Cambridge e Oxford. Todo aluno é colocado em uma, e nos dias de PE você vem com a camiseta dela.'],
   ['MADD', 'Make a Difference Day: the last Friday of every month. You come in appropriate casual clothes.', 'Make a Difference Day: a última sexta-feira de cada mês. Você vem com roupa casual adequada.'],
-  ['Inter-House Festival', 'The end-of-year celebration in June, when the houses compete and one of them wins.', 'A celebração do fim do ano, em junho, em que as houses competem e uma delas vence.'],
+  ['Nosso Recanto (NR)', 'The place where the Inter-House Festival happens every June.', 'O lugar onde acontece o Inter-House Festival, todo mês de junho.'],
+  ['Inter-House Festival', 'The end-of-year celebration in June, at Nosso Recanto, when the houses compete and one of them wins.', 'A celebração do fim do ano, em junho, em que as houses competem e uma delas vence.'],
 ];
 
 export const CHECKLIST = [
@@ -352,13 +353,13 @@ export const VIDEOS = [
 
 // ---------- Primary (Grades 3–5), written by the Primary Ambassadors on paper, 10/12 ----------
 export const PRIMARY_AMBASSADORS = [
-  ['Isabela T.', 3], ['Giovana', 3], ['Claire', 3], ['Carolina', 3], ['Ziva', 3],
-  ['Helena', 4], ['Valentina', 4], ['Rafaela', 4],
+  ['Isabela T.', 3], ['Giovana', 3], ['Claire', 3], ['Carolina', 3],
+  ['Ziva', 4], ['Helena', 4], ['Valentina', 4], ['Rafaela', 4],
   ['Charlotte', 5], ['Clara', 5], ['Thomas', 5], ['Isabela P.', 5],
 ];
 export const PRIMARY_TIMES = {
-  lunch: [['Grades 2 and 3', '12:00–13:00'], ['Grades 4 and 5', '12:20–13:20']],
-  brk: [['Grades 2 to 5', '09:30–10:00']],
+  lunch: [['Grade 1', '11:45–13:10'], ['Grades 2 and 3', '12:00–13:00'], ['Grades 4 and 5', '12:20–13:20']],
+  brk: [['Grade 1', '09:20–10:05'], ['Grades 2 to 5', '09:30–10:00']],
 };
 export const PYP_THEMES = ['Who we are', 'Where we are in place and time', 'How we express ourselves', 'How the world works', 'How we organise ourselves', 'Sharing the planet'];
 export const PRIMARY_NOTES = [
@@ -367,7 +368,7 @@ export const PRIMARY_NOTES = [
   { k: 'units', h: 'Units', p: 'In our school there is something called a unit. Each unit is a different big topic.' },
   { k: 'assembly', h: 'Assembly', p: 'At the end of every month the Primary community meets in the studio. We sit in rows, and there are presentations and music. Sometimes the whole school gets together in the covered court, and we sing songs together.' },
   { k: 'english', h: 'English club', p: 'In English club we learn by playing, and it is really fun. Sometimes we cook together and play games, and Mr Gonzalez will be teaching you. Don’t worry if you don’t speak English: you will learn fast!' },
-  { k: 'nr', h: 'NR', p: 'NR is a festival in June. We stay 3 nights and 4 days to compete and play games for our houses. There is really good food and fun activities like kayaking, swimming and a giant slide. On the last day they reveal who won.' },
+  { k: 'nr', h: 'NR (Nosso Recanto)', p: 'Nosso Recanto is where the Inter-House Festival happens, in June. We stay 3 nights and 4 days to compete and play games for our houses. There is really good food and fun activities like kayaking, swimming and a giant slide. On the last day they reveal who won.' },
   { k: 'captain', h: 'House captain', p: 'In NR each house has a house captain. Captains are chosen by a vote: each candidate writes a speech, and the other grades vote. If you need help, your house captain will support you, and helps to plan tactics to win the NR games.' },
 ];
 
