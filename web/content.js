@@ -358,8 +358,8 @@ export const PRIMARY_AMBASSADORS = [
   ['Charlotte', 5], ['Clara', 5], ['Thomas', 5], ['Isabela P.', 5],
 ];
 export const PRIMARY_TIMES = {
-  lunch: [['Grade 1', '11:45–13:10'], ['Grades 2 and 3', '12:00–13:00'], ['Grades 4 and 5', '12:20–13:20']],
-  brk: [['Grade 1', '09:20–10:05'], ['Grades 2 to 5', '09:30–10:00']],
+  lunch: [['Grades 2 and 3', '12:00–13:00'], ['Grades 4 and 5', '12:20–13:20']],
+  brk: [['Grades 2 to 5', '09:30–10:00']],
 };
 export const PYP_THEMES = ['Who we are', 'Where we are in place and time', 'How we express ourselves', 'How the world works', 'How we organise ourselves', 'Sharing the planet'];
 export const PRIMARY_NOTES = [
