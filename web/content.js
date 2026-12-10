@@ -349,3 +349,25 @@ export const VIDEOS = [
   { id: 'sw9d4fUsG-Y', t: 'Podcast: the IB Diploma', p: 'Diving into the Diploma Programme.', tag: 'ib' },
   { id: 'S04S7lMpF0c', t: 'St. Nicholas alumni', p: 'Where life took our graduates.', tag: 'future' },
 ];
+
+// ---------- Primary (Grades 3–5), written by the Primary Ambassadors on paper, 10/12 ----------
+export const PRIMARY_AMBASSADORS = [
+  ['Isabela T.', 3], ['Giovana', 3], ['Claire', 3], ['Carolina', 3], ['Ziva', 3],
+  ['Helena', 4], ['Valentina', 4], ['Rafaela', 4],
+  ['Charlotte', 5], ['Clara', 5], ['Thomas', 5], ['Isabela P.', 5],
+];
+export const PRIMARY_TIMES = {
+  lunch: [['Grades 2 and 3', '12:00–13:00'], ['Grades 4 and 5', '12:20–13:20']],
+  brk: [['Grades 2 to 5', '09:30–10:00']],
+};
+export const PYP_THEMES = ['Who we are', 'Where we are in place and time', 'How we express ourselves', 'How the world works', 'How we organise ourselves', 'Sharing the planet'];
+export const PRIMARY_NOTES = [
+  { k: 'tutor', h: 'Tutor groups', p: 'Your tutor group is your main class in your grade.' },
+  { k: 'groups', h: 'Group names', p: 'Every new unit we get new group names, like Coxinha, Brigadeiro and Pastel. They are very fun, and our teacher makes them perfect for us. Every new unit we make new friends.' },
+  { k: 'units', h: 'Units', p: 'In our school there is something called a unit. Each unit is a different big topic.' },
+  { k: 'assembly', h: 'Assembly', p: 'At the end of every month the Primary community meets in the studio. We sit in rows, and there are presentations and music. Sometimes the whole school gets together in the covered court, and we sing songs together.' },
+  { k: 'english', h: 'English club', p: 'In English club we learn by playing, and it is really fun. Sometimes we cook together and play games, and Mr Gonzalez will be teaching you. Don’t worry if you don’t speak English: you will learn fast!' },
+  { k: 'nr', h: 'NR', p: 'NR is a festival in June. We stay 3 nights and 4 days to compete and play games for our houses. There is really good food and fun activities like kayaking, swimming and a giant slide. On the last day they reveal who won.' },
+  { k: 'captain', h: 'House captain', p: 'In NR each house has a house captain. Captains are chosen by a vote: each candidate writes a speech, and the other grades vote. If you need help, your house captain will support you, and helps to plan tactics to win the NR games.' },
+];
+

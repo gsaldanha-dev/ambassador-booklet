@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796812928';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796812928';
-import { answer, SUGGESTIONS } from './guide.js?v=1796812928';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796812928';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1796936029';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1796936029';
+import { answer, SUGGESTIONS } from './guide.js?v=1796936029';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1796936029';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24,6 +24,7 @@ function home() {
   <section class="h-hero" data-scene="hero">
     <div class="h-glow"></div>
     <div class="h-inner">
+      ${stageSwitch('secondary')}
       <p class="h-pre">${T('St. Nicholas School · Secondary')}</p>
       <h1 class="h-title">${T('Start here.')}</h1>
       <p class="h-sub">${T('The guide to your first weeks, written by the students who were new before you.')}</p>
@@ -137,6 +138,24 @@ function chapterCard(n) {
     <span class="chap-ico">${ICON[GRADE_ICON[n]]}</span>
     <span class="chap-n">${n}</span>
     <span class="chap-t"><b>${T('Grade {n}', { n })}</b><small>${esc(GRADES[n].title)}</small></span></a>`;
+}
+
+function stageSwitch(on) { return `<nav class="stage" aria-label="${T('Choose your school stage')}"><a href="#/" class="${on === 'secondary' ? 'on' : ''}">${T('Secondary')}</a><a href="#/primary" class="${on === 'primary' ? 'on' : ''}">${T('Primary')}</a></nav>`; }
+
+function primary() {
+  const N = Object.fromEntries(PRIMARY_NOTES.map((x) => [x.k, x]));
+  const note = (k, cls = '') => `<article class="pnote ${cls}"><h3>${esc(N[k].h)}</h3><p>${esc(N[k].p)}</p></article>`;
+  return `<header class="phead p-head">${stageSwitch('primary')}<h1>${T('Primary, in our words.')}</h1><p>${T('For new students in Grades 1 to 5. Written by the Primary Ambassadors.')}</p></header>
+  <section class="band"><h2>${T('Your class')}</h2><div class="pnotes">${note('tutor')}${note('groups', 'warm')}</div></section>
+  <section class="band tint"><h2>${T('What you learn')}</h2><div class="pnotes">${note('units')}<article class="pnote"><h3>${T('The six big themes')}</h3><p>${T('Every unit sits under one of the IB’s six themes:')}</p><ul class="pthemes">${PYP_THEMES.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article></div>
+  <p class="small">${T('The six themes are the IB’s own framework, the same in every IB school.')}</p></section>
+  <section class="band"><h2>${T('Break and lunch')}</h2><div class="ptimes">
+    <div><h3>${T('Break')}</h3>${PRIMARY_TIMES.brk.map(([g, h]) => `<p><span>${esc(g)}</span><b>${raw(h)}</b></p>`).join('')}</div>
+    <div><h3>${T('Lunch')}</h3>${PRIMARY_TIMES.lunch.map(([g, h]) => `<p><span>${esc(g)}</span><b>${raw(h)}</b></p>`).join('')}</div></div></section>
+  <section class="band tint"><h2>${T('Things you will love')}</h2><div class="pnotes">${note('assembly')}${note('english', 'warm')}${note('nr', 'green')}${note('captain')}</div></section>
+  <section class="band"><h2>${T('Primary Ambassadors')}</h2>
+    <div class="crew">${[3, 4, 5].map((g) => `<div class="crew-row"><span>${T('Grade {n}', { n: g })}</span><p>${PRIMARY_AMBASSADORS.filter(([, x]) => x === g).map(([nm]) => `<b>${raw(nm)}</b>`).join('')}</p></div>`).join('')}</div>
+    <p class="lead-d" style="margin-top:28px">${T('Have a question? Ask a Primary Ambassador, or your teacher.')}</p></section>`;
 }
 
 function pageHead(title, sub, extra = '') { return `<header class="phead"><h1>${T(title)}</h1>${sub ? `<p>${T(sub)}</p>` : ''}${extra}</header>`; }
@@ -350,7 +369,7 @@ function openChat(open) { $chat.hidden = !open; document.body.classList.toggle('
 function route() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   document.getElementById('drawer').hidden = true;
-  const views = { '': home, grades, day, practical, future, watch, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
+  const views = { '': home, grades, day, practical, future, watch, primary, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
   $app.innerHTML = a === 'grade' ? grade(b) : (views[a] || home)();
   document.body.dataset.page = a || 'home';
   document.querySelectorAll('[data-t]').forEach((x) => x.classList.toggle('on', x.dataset.t === (a === 'grade' ? 'grades' : a || 'home')));
@@ -368,14 +387,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1796812928');
+await loadLang(LANG, '1796936029');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796812928').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1796936029').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }

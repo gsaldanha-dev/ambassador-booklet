@@ -1,7 +1,7 @@
 // "Ask the guide": a chatbot that only answers from this site's own content.
 // No AI service: it matches the question against the answers below and the glossary,
 // so it can never invent a fact. When it is not sure, it sends the question to an Ambassador.
-import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796812928';
+import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1796936029';
 
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
 // Portuguese and informal words mapped to the words the answers use.
@@ -43,6 +43,7 @@ const FAQ = [
   T('orientation morning new learners', 'The New Learners Orientation Morning is on Friday 22 January 2027, before your first day.', '#/calendar', 'Key dates'),
   T('holiday half term when calendar', 'The next half-term holiday is 22–26 March 2027.', '#/calendar', 'Key dates'),
   T('last day year end june', 'The last day of the school year is Thursday 17 June 2027.', '#/calendar', 'Key dates'),
+  T('primary grade 1 2 3 4 5 nr assembly unit coxinha brigadeiro pastel english club house captain', 'Primary in our words: tutor groups, units, break and lunch, assembly, English club and NR.', '#/primary', 'Primary'),
   T('uniform uniforme roupa shop', 'Uniform is required up to Grade 10. It is sold by two shops: Lucia Uniformes and Na Rua da Escola.', '#/practical', 'The practical stuff'),
   T('bus van transporte transport onibus', 'The bus is run by a separate company, Bus Children, and families arrange it directly with them: (11) 3721-3912.', '#/practical', 'The practical stuff'),
   T('lunch almoco almoço food comida snack lanche', 'Lunch is included every day, and you can bring a snack from home. Lunch is from 13:00 to 14:00.', '#/practical', 'The practical stuff'),
