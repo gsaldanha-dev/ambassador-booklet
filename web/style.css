@@ -501,3 +501,4 @@ body.menu-open { overflow: hidden; }
 .faces-top .people span { font-size: 12px; line-height: 1.25; display: block; }
 @media (max-width: 600px) { .faces-top .people { gap: 6px; } .faces-top .people li { padding: 5px !important; } .faces-top .people b { font-size: 11px; } .faces-top .people span { font-size: 10px; } }
 .faces-top .people li { min-width: 0; } .faces-top .people img { max-width: 100%; }
+.after-faces { padding-top: 24px !important; } .after-faces > h2 { margin-bottom: 8px; } .faces-top { padding-bottom: 0 !important; }

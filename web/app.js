@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797006100';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797006100';
-import { answer, SUGGESTIONS } from './guide.js?v=1797006100';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797006100';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797006175';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797006175';
+import { answer, SUGGESTIONS } from './guide.js?v=1797006175';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797006175';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -285,7 +285,7 @@ const facesList = () => `<ul class="people">${PEOPLE.map((p) => `<li><img src="i
 function help() {
   return pageHead('Who to ask', 'Nobody expects you to know everything in your first weeks. For everyday things, start with your tutor.') + `
   <section class="band faces-top"><h2>${T('Faces to know')}</h2>${facesList()}</section>
-  <section class="band"><h2>${T('Where to start')}</h2><ol class="ladder">${HELP.map((h) => `<li><b>${esc(h.who)}</b><p>${esc(h.when)}</p></li>`).join('')}</ol>
+  <section class="band after-faces"><h2>${T('Where to start')}</h2><ol class="ladder">${HELP.map((h) => `<li><b>${esc(h.who)}</b><p>${esc(h.when)}</p></li>`).join('')}</ol>
   <div class="askbox"><div><h2>${T('Not sure who?')}</h2><p>${T('Ask the guide, or send your question to an Ambassador.')}</p></div><button class="btn" data-act="chat">${T('Ask the guide')}</button></div></section>`;
 }
 
@@ -390,14 +390,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1797006100');
+await loadLang(LANG, '1797006175');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; document.body.classList.toggle('menu-open', !d.hidden); };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797006100').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797006175').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }
