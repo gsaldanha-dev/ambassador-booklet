@@ -27,7 +27,7 @@ body:not([data-page="home"]) .top, body.scrolled .top { background: rgba(22, 22,
 .toplinks a { color: rgba(255, 255, 255, .8); font-size: 13px; }
 .toplinks a:hover { color: var(--white); }
 .menu { margin-left: auto; background: none; border: 0; color: var(--white); font: 500 14px var(--text); cursor: pointer; padding: 8px 0; }
-.drawer { position: fixed; top: 52px; left: 0; right: 0; z-index: 49; background: rgba(22, 22, 23, .96); backdrop-filter: blur(20px); padding: 10px var(--pad) 26px; display: grid; }
+.drawer { position: fixed; top: 52px; left: 0; right: 0; z-index: 49; background: rgba(22, 22, 23, .96); backdrop-filter: blur(20px); padding: 10px var(--pad) 26px; display: grid; align-content: start; max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 90px; }
 .drawer[hidden] { display: none; }
 .drawer a { color: var(--white); font: 600 24px/1.2 var(--disp); padding: 10px 0; letter-spacing: -.02em; }
 @media (min-width: 900px) { .toplinks { display: flex; } .menu { margin-left: 0; } }
