@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797005870';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797005870';
-import { answer, SUGGESTIONS } from './guide.js?v=1797005870';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797005870';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797005922';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797005922';
+import { answer, SUGGESTIONS } from './guide.js?v=1797005922';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797005922';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -369,7 +369,7 @@ function openChat(open) { $chat.hidden = !open; document.body.classList.toggle('
 // ---------- router ----------
 function route() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  document.getElementById('drawer').hidden = true;
+  document.getElementById('drawer').hidden = true; document.body.classList.remove('menu-open');
   const views = { '': home, grades, day, practical, future, watch, primary, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
   $app.innerHTML = a === 'grade' ? grade(b) : (views[a] || home)();
   document.body.dataset.page = a || 'home';
@@ -388,14 +388,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1797005870');
+await loadLang(LANG, '1797005922');
 route();
 
-document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; };
+document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; document.body.classList.toggle('menu-open', !d.hidden); };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797005870').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797005922').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }
