@@ -502,3 +502,17 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 600px) { .faces-top .people { gap: 6px; } .faces-top .people li { padding: 5px !important; } .faces-top .people b { font-size: 11px; } .faces-top .people span { font-size: 10px; } }
 .faces-top .people li { min-width: 0; } .faces-top .people img { max-width: 100%; }
 .after-faces { padding-top: 24px !important; } .after-faces > h2 { margin-bottom: 8px; } .faces-top { padding-bottom: 0 !important; }
+
+/* Ambassador faces */
+.crew-row p { align-items: center; }
+.crew-row p b.amb { display: inline-flex; align-items: center; gap: 10px; }
+.crew-row p b.amb img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 18%; flex: none; background: var(--line); }
+@media (max-width: 640px) { .crew-row p { gap: 10px 16px; } .crew-row p b.amb { font-size: 16px; gap: 8px; } .crew-row p b.amb img { width: 40px; height: 40px; } }
+.people small { color: #5b5b61; font-size: 14px; display: block; }
+
+.people.compact { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important; gap: 12px; max-width: 820px; }
+.people.compact li { padding: 8px !important; min-width: 0; }
+.people.compact img { border-radius: 10px; margin-bottom: 8px; }
+.people.compact b { font-size: 15px; }
+.people.compact small { font-size: 12px; }
+@media (max-width: 600px) { .people.compact { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } .people.compact li { padding: 5px !important; } .people.compact b { font-size: 13px; } .people.compact small { font-size: 10.5px; } }

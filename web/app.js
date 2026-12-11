@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797006175';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797006175';
-import { answer, SUGGESTIONS } from './guide.js?v=1797006175';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797006175';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797016302';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797016302';
+import { answer, SUGGESTIONS } from './guide.js?v=1797016302';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797016302';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -130,7 +130,7 @@ function home() {
   <section class="people-scene light">
     <h2 class="big">${T('Written by us.')}</h2>
     <p class="lead-d">${T('Secondary Ambassadors. Find us at break on Wednesdays.')}</p>
-    <div class="crew">${[...new Set(AMBASSADORS.map(([, g]) => g))].sort((x, y) => x - y).map((g) => `<div class="crew-row reveal"><span>${T('Grade {n}', { n: g })}</span><p>${AMBASSADORS.filter(([, x]) => x === g).map(([nm]) => `<b>${raw(nm)}</b>`).join('')}</p></div>`).join('')}</div>
+    <div class="crew">${[...new Set(AMBASSADORS.map(([, g]) => g))].sort((x, y) => x - y).map((g) => `<div class="crew-row reveal"><span>${T('Grade {n}', { n: g })}</span><p>${AMBASSADORS.filter(([, x]) => x === g).map(([nm]) => `<b class="amb">${ambFace(nm)}${raw(nm)}</b>`).join('')}</p></div>`).join('')}</div>
   </section>`;
 }
 function chapterCard(n) {
@@ -154,10 +154,12 @@ function primary() {
     <div><h3>${T('Lunch')}</h3>${PRIMARY_TIMES.lunch.map(([g, h]) => `<p><span>${esc(g)}</span><b>${raw(h)}</b></p>`).join('')}</div></div></section>
   <section class="band tint"><h2>${T('Things you will love')}</h2><div class="pnotes">${note('assembly')}${note('english', 'warm')}${note('nr', 'green')}${note('captain')}</div></section>
   <section class="band"><h2>${T('Primary Ambassadors')}</h2>
-    <div class="crew">${[3, 4, 5].map((g) => `<div class="crew-row"><span>${T('Grade {n}', { n: g })}</span><p>${PRIMARY_AMBASSADORS.filter(([, x]) => x === g).map(([nm]) => `<b>${raw(nm)}</b>`).join('')}</p></div>`).join('')}</div>
+    <div class="crew">${[3, 4, 5].map((g) => `<div class="crew-row"><span>${T('Grade {n}', { n: g })}</span><p>${PRIMARY_AMBASSADORS.filter(([, x]) => x === g).map(([nm]) => `<b class="amb">${ambFace(nm)}${raw(nm)}</b>`).join('')}</p></div>`).join('')}</div>
     <p class="lead-d" style="margin-top:28px">${T('Have a question? Ask a Primary Ambassador, or your teacher.')}</p></section>`;
 }
 
+const ambSlug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const ambFace = (n) => `<img src="img/amb/${ambSlug(n)}.webp" alt="" loading="lazy" width="300" height="345">`;
 function pageHead(title, sub, extra = '') { return `<header class="phead"><h1>${T(title)}</h1>${sub ? `<p>${T(sub)}</p>` : ''}${extra}</header>`; }
 
 function grades() {
@@ -198,7 +200,7 @@ function grade(n) {
   ${(() => { const here = AMBASSADORS.filter(([, g]) => String(g) === String(n)); const list = here.length ? here : AMBASSADORS.slice().sort((x, y) => Math.abs(x[1] - n) - Math.abs(y[1] - n)).slice(0, 3); return `<section class="band">
     <h2>${here.length ? T('Ambassadors in Grade {n}.', { n }) : T('Ambassadors near you.')}</h2>
     <p class="lead-s">${here.length ? T('They are in your year and remember being new.') : T('No Ambassador is in Grade {n} yet, so your questions go to the nearest grades.', { n })}</p>
-    <ul class="people">${list.map(([nm, g]) => `<li><b>${raw(nm)}</b><small>Ambassador · ${T('Grade {n}', { n: g })}</small></li>`).join('')}</ul>
+    <ul class="people compact">${list.map(([nm, g]) => `<li>${ambFace(nm)}<b>${raw(nm)}</b><small>Ambassador · ${T('Grade {n}', { n: g })}</small></li>`).join('')}</ul>
   </section>`; })()}
   <section class="band">
     <div class="askbox"><div><h2>${T('A question about Grade {n}?', { n })}</h2><p>${AMBASSADORS.some(([, g]) => String(g) === String(n)) ? T('An Ambassador from Grade {n} will answer.', { n }) : T('An Ambassador will answer.')}</p></div><a class="pill" href="#/ask">${T('Ask an Ambassador')}</a></div>
@@ -390,14 +392,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1797006175');
+await loadLang(LANG, '1797016302');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; document.body.classList.toggle('menu-open', !d.hidden); };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797006175').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797016302').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }
