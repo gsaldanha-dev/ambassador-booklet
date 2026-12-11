@@ -31,6 +31,14 @@ export const HELP = [
   { who: 'Your class representatives', when: 'When you have an idea for your grade or the school.' },
 ];
 
+// Faces to know (photos from the school; roles as given by the Ambassadors).
+export const PEOPLE = [
+  { name: 'Andrew VanderMeulen', role: 'Head of School', img: 'andrew' },
+  { name: 'Victor Calzada', role: 'Head of Secondary', img: 'victor' },
+  { name: 'Luciana Brandespim', role: 'Pastoral Coordinator', img: 'luciana' },
+  { name: 'Mirjam Berghuis', role: 'Personalised Learning and Safeguarding', img: 'mirjam' },
+];
+
 // The IB programmes, explained simply (general IB rules, the same in every IB school).
 export const MYP_GROUPS = ['Language and literature', 'Language acquisition', 'Individuals and societies', 'Sciences', 'Mathematics', 'Arts', 'Physical and health education', 'Design'];
 export const MYP = [

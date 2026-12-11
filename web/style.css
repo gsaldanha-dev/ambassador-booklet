@@ -479,3 +479,9 @@ body.scrolled .lang-btn, body:not([data-page="home"]) .lang-btn { background: rg
 .ptimes p { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 17px; }
 .ptimes b { font-variant-numeric: tabular-nums; }
 @media (min-width: 760px) { .pnotes { grid-template-columns: repeat(2, 1fr); } }
+
+.people { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; gap: 24px; margin: 8px 0 40px; }
+.people img { width: 100%; height: auto; aspect-ratio: 480/552; object-fit: cover; border-radius: 16px; display: block; margin-bottom: 12px; background: var(--line); }
+.people b { display: block; font-size: 17px; }
+.people span { color: #5b5b61; font-size: 15px; }
+@media (max-width: 600px) { .people { grid-template-columns: 1fr 1fr !important; gap: 12px; } .people li { padding: 10px !important; } .people b { font-size: 15px; } .people span { font-size: 13px; } }
