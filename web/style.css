@@ -487,3 +487,6 @@ body.scrolled .lang-btn, body:not([data-page="home"]) .lang-btn { background: rg
 @media (max-width: 600px) { .people { grid-template-columns: 1fr 1fr !important; gap: 12px; } .people li { padding: 10px !important; } .people b { font-size: 15px; } .people span { font-size: 13px; } }
 
 body.menu-open { overflow: hidden; }
+.minifaces { display: flex; margin-top: 14px; }
+.minifaces img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid #fff; margin-left: -8px; }
+.minifaces img:first-child { margin-left: 0; }

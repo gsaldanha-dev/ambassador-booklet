@@ -1,8 +1,8 @@
 // Start Here: the welcome guide for new Secondary students. Plain JS, hash routes, no build step.
-import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797005922';
-import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797005922';
-import { answer, SUGGESTIONS } from './guide.js?v=1797005922';
-import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797005922';
+import { SITE, FACTS, DAY, MYTHS, EVENTS, GRADES, GLOSSARY, CHECKLIST, QUIZ, AMBASSADORS, CALENDAR, RECURRING, HOUSES, VALUES, PRACTICAL, FUTURE_STATS, UNI_REGIONS, UNIS, COUNSELLING, VIDEOS, PRIMARY_AMBASSADORS, PRIMARY_TIMES, PYP_THEMES, PRIMARY_NOTES, HELP, PEOPLE, MYP, MYP_GROUPS, DP, PLACES, PHOTOS, YEAR, YEARGROUP, CRITERIA } from './content.js?v=1797006021';
+import { ICON, GRADE_ICON, GRADE_GRAD } from './art.js?v=1797006021';
+import { answer, SUGGESTIONS } from './guide.js?v=1797006021';
+import { LANGS, LANG, loadLang, T } from './i18n.js?v=1797006021';
 
 const $app = document.getElementById('app');
 const raw = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -88,7 +88,7 @@ function home() {
       <a class="tile t-myp reveal" href="#/ib"><span class="t-k">${T('Grades 6–10')}</span><h3>MYP</h3><p>${T('Eight subject groups. Every criterion marked from 0 to 8.')}</p><span class="t-big grad-txt">8</span></a>
       <a class="tile t-dp reveal" href="#/ib"><span class="t-k">${T('Grades 11–12')}</span><h3>DP</h3><p>${T('Six subjects, plus TOK, the Extended Essay and CAS.')}</p><span class="t-big">45</span></a>
       <a class="tile t-words reveal" href="#/glossary"><span class="ico">${ICON.book}</span><h3>${T('The words everyone uses')}</h3><p>${T('Search {n} words used at school.', { n: GLOSSARY.length })}</p></a>
-      <a class="tile t-help reveal" href="#/help"><span class="ico">${ICON.person}</span><h3>${T('Who to ask')}</h3><p>${T('Start with your tutor. We are here too.')}</p></a>
+      <a class="tile t-help reveal" href="#/help"><span class="ico">${ICON.person}</span><h3>${T('Who to ask')}</h3><p>${T('Start with your tutor. We are here too.')}</p><span class="minifaces">${PEOPLE.map((p) => `<img src="img/people/${p.img}.webp" alt="" loading="lazy">`).join('')}</span></a>
       <a class="tile t-week reveal" href="#/checklist"><span class="ico">${ICON.check}</span><h3>${T('Week one')}</h3><p>${T('Eight small goals to tick off.')}</p></a>
       <a class="tile t-quiz reveal" href="#/quiz"><span class="ico">${ICON.spark}</span><h3>${T('Which club is for you?')}</h3><p>${T('Five questions.')}</p></a>
       <a class="tile t-prac reveal" href="#/practical"><span class="ico">${ICON.check}</span><h3>${T('The practical stuff')}</h3><p>${T('Uniform, lunch, the bus and more.')}</p></a>
@@ -280,10 +280,17 @@ function glossRows() {
   return list.map(([w, en, pt]) => `<div class="gw"><dt>${raw(w)}</dt><dd><p>${raw(local(en, pt))}</p>${LANG !== 'en' ? `<p class="pt">${raw(en)}</p>` : ''}</dd></div>`).join('');
 }
 
+const facesList = () => `<ul class="people">${PEOPLE.map((p) => `<li><img src="img/people/${p.img}.webp" alt="${raw(p.name)}" loading="lazy" width="480" height="552"><b>${raw(p.name)}</b><span>${esc(p.role)}</span></li>`).join('')}</ul>`;
+
+function faces() {
+  return pageHead('Faces to know', 'The people who lead the school. For everyday things, start with your tutor.') + `
+  <section class="band">${facesList()}<p><a class="btn" href="#/help">${T('Who to ask')}</a></p></section>`;
+}
+
 function help() {
   return pageHead('Who to ask', 'Nobody expects you to know everything in your first weeks. Start at the top.') + `
   <section class="band"><ol class="ladder">${HELP.map((h) => `<li><b>${esc(h.who)}</b><p>${esc(h.when)}</p></li>`).join('')}</ol></section>
-  <section class="band"><h2>${T('Faces to know')}</h2><ul class="people">${PEOPLE.map((p) => `<li><img src="img/people/${p.img}.webp" alt="${raw(p.name)}" loading="lazy" width="480" height="552"><b>${raw(p.name)}</b><span>${esc(p.role)}</span></li>`).join('')}</ul>
+  <section class="band"><h2>${T('Faces to know')}</h2>${facesList()}
   <div class="askbox"><div><h2>${T('Not sure who?')}</h2><p>${T('Ask the guide, or send your question to an Ambassador.')}</p></div><button class="btn" data-act="chat">${T('Ask the guide')}</button></div></section>`;
 }
 
@@ -370,7 +377,7 @@ function openChat(open) { $chat.hidden = !open; document.body.classList.toggle('
 function route() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   document.getElementById('drawer').hidden = true; document.body.classList.remove('menu-open');
-  const views = { '': home, grades, day, practical, future, watch, primary, ib, glossary, help, calendar, events, checklist, quiz, ask, me };
+  const views = { '': home, grades, day, practical, future, watch, primary, ib, glossary, help, faces, calendar, events, checklist, quiz, ask, me };
   $app.innerHTML = a === 'grade' ? grade(b) : (views[a] || home)();
   document.body.dataset.page = a || 'home';
   document.querySelectorAll('[data-t]').forEach((x) => x.classList.toggle('on', x.dataset.t === (a === 'grade' ? 'grades' : a || 'home')));
@@ -388,14 +395,14 @@ function shell() {
   document.title = `${T('Start Here')} · St. Nicholas Secondary`;
 }
 window.addEventListener('hashchange', route);
-await loadLang(LANG, '1797005922');
+await loadLang(LANG, '1797006021');
 route();
 
 document.getElementById('menuBtn').onclick = () => { const d = document.getElementById('drawer'); d.hidden = !d.hidden; document.body.classList.toggle('menu-open', !d.hidden); };
 document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]'); if (flip) return flip.classList.toggle('open');
   if (e.target.closest('#langBtn')) { const m = document.getElementById('langMenu'); m.hidden = !m.hidden; return; }
-  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797005922').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
+  const sl = e.target.closest('[data-setlang]'); if (sl) { document.getElementById('langMenu').hidden = true; S.chat = []; store.set('chat', []); return loadLang(sl.dataset.setlang, '1797006021').then(() => { const y = scrollY; route(); scrollTo(0, y); }); }
   if (!e.target.closest('.langs')) { const m = document.getElementById('langMenu'); if (m) m.hidden = true; }
   const vb = e.target.closest('[data-vid]'); if (vb) { const th = vb.querySelector('.v-th'); th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="${vb.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; vb.removeAttribute('data-vid'); return; }
   const rg = e.target.closest('[data-region]'); if (rg) { S.uniRegion = rg.dataset.region; const y = scrollY; route(); scrollTo(0, y); return; }

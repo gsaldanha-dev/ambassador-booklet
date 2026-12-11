@@ -1,7 +1,7 @@
 // "Ask the guide": a chatbot that only answers from this site's own content.
 // No AI service: it matches the question against the answers below and the glossary,
 // so it can never invent a fact. When it is not sure, it sends the question to an Ambassador.
-import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1797005922';
+import { GLOSSARY, GRADES, CALENDAR, MYP_GROUPS } from './content.js?v=1797006021';
 
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
 // Portuguese and informal words mapped to the words the answers use.
@@ -56,6 +56,7 @@ const FAQ = [
   T('calendar dates important', CALENDAR.map(([d, t]) => `${d}: ${t}`).join('. ') + '.', '#/calendar', 'Key dates'),
   T('class size students how many people', 'Your year has 50 to 60 students, but most classes have 10 to 15 and change by subject.', '#/', 'Home'),
   T('help who ask problem worried sad tutor', 'Start with your tutor: they are the first person to ask about anything. For well-being and bigger worries there is the Pastoral Coordinator, Ms. Luciana Brandespim. And the Ambassadors from your grade are always happy to help.', '#/help', 'Who to ask'),
+  T('head school secondary principal director diretor safeguarding personalised learning faces vandermeulen calzada berghuis brandespim', 'The Head of School is Andrew VanderMeulen and the Head of Secondary is Victor Calzada. Luciana Brandespim is the Pastoral Coordinator, and Mirjam Berghuis looks after Personalised Learning and Safeguarding. See their photos so you know who they are.', '#/faces', 'Faces to know'),
   T('who tutor', 'Your tutor looks after your tutor group. You will meet them on your first day; they are the first person to ask about anything.', '#/help', 'Who to ask'),
   T('ambassador who meet join', 'The Ambassadors are students who welcome new students and families. We meet on Wednesdays at break, 10:00–10:30. Ask us anything through this site.', '#/ask', 'Ask an Ambassador'),
   T('marks criteria myp 8 how', 'In the MYP each subject has four criteria, A to D, each marked from 0 to 8. At the end of the year they add up to a final grade from 1 to 7.', '#/ib', 'The IB, simply'),
