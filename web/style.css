@@ -490,3 +490,14 @@ body.menu-open { overflow: hidden; }
 .minifaces { display: flex; margin-top: 14px; }
 .minifaces img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid #fff; margin-left: -8px; }
 .minifaces img:first-child { margin-left: 0; }
+
+/* Faces at the top of Who to ask: compact, all four visible without scrolling */
+.faces-top { padding-top: 28px !important; padding-bottom: 8px !important; }
+.faces-top h2 { font-size: 22px; margin-bottom: 12px; }
+.faces-top .people { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px; margin: 0 0 8px; max-width: 760px; }
+.faces-top .people li { padding: 8px !important; }
+.faces-top .people img { margin-bottom: 8px; border-radius: 10px; }
+.faces-top .people b { font-size: 14px; line-height: 1.2; }
+.faces-top .people span { font-size: 12px; line-height: 1.25; display: block; }
+@media (max-width: 600px) { .faces-top .people { gap: 6px; } .faces-top .people li { padding: 5px !important; } .faces-top .people b { font-size: 11px; } .faces-top .people span { font-size: 10px; } }
+.faces-top .people li { min-width: 0; } .faces-top .people img { max-width: 100%; }

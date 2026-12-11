@@ -9,3 +9,4 @@ for l,v in T.items():
     p=f'/home/claude/ambassador-booklet/web/i18n/{l}.json'; d=json.load(open(p)); d.update(dict(zip(K,v)))
     json.dump(d,open(p,'w'),ensure_ascii=False,separators=(',',':'))
 print('ok')
+# 11/12 later: faces moved to the top of Who to ask; strings 'Nobody expects you… start with your tutor.' and 'Where to start' added inline (see commit).
