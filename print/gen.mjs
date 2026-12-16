@@ -19,8 +19,8 @@ const pages = [];
 // 1 · Cover
 pages.push(page('cover', `
   <div class="lock"><img src="${W}shield.png" alt=""><span>St. Nicholas School · Pinheiros</span></div>
-  <h1>Start<br>Here<span class="dot">.</span></h1>
-  <p class="sub">The guide for new students,<br>written by the students who were new once too.</p>
+  <h1>Start Here<span class="dot">.</span></h1>
+  <p class="sub">The guide for new students, written by the students who were new once too.</p>
   <img class="cover-ph" src="${W}img/campus-field.webp" alt="">
   <p class="by">By the St. Nicholas Ambassadors</p>`, { nofoot: true }));
 
@@ -104,6 +104,6 @@ pages.push(page('back', `
 
 const css = readFileSync('booklet.css', 'utf8');
 writeFileSync('booklet.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Start Here · booklet</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${css}</style></head><body>${pages.join('\n')}</body></html>`);
 console.log('pages', pages.length);
